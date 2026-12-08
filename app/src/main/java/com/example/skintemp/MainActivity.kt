@@ -161,13 +161,17 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         ambient?.let { sm.registerListener(this, it, SensorManager.SENSOR_DELAY_NORMAL) }
     }
 
-    override fun onSensorChanged(event: SensorEvent) {
-        val h = event.sensor.handle
+        override fun onSensorChanged(event: SensorEvent) {
+        val s = event.sensor
         when {
-            h == skin?.handle -> skinVals.value = event.values.clone()
-            h == ambient?.handle -> ambientVals.value = event.values.clone()
+            same(s, skin) -> skinVals.value = event.values.clone()
+            same(s, ambient) -> ambientVals.value = event.values.clone()
         }
     }
+
+    private fun same(a: Sensor, b: Sensor?): Boolean =
+        b != null && a.type == b.type && a.name == b.name &&
+            a.isWakeUpSensor == b.isWakeUpSensor
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
 }
