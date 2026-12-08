@@ -8,7 +8,7 @@ android {
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.example.skintemp"
+        applicationId = "com.example.allsensors"
         minSdk = 30
         targetSdk = 33
         versionCode = 1
